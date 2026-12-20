@@ -30,8 +30,8 @@ gcc 5_practice/main.c -pthread -o 5_practice/main
 ## 6.1. Семафор между потоками
 
 ```bash
-gcc 6_practice/main.c -pthread -o 6_practice/main
-./6_practice/main
+gcc 6_practice/6.1/main.c -pthread -o 6_practice/6.1/main
+./6_practice/6.1/main
 ```
 
 Один писатель и один читатель работают с тем же типом массива.
@@ -47,15 +47,15 @@ gcc 6_practice/main.c -pthread -o 6_practice/main
 Сначала в первом терминале запустить одного отправителя.
 
 ```bash
-gcc 6_practice/sender.c -o 6_practice/sender
-./6_practice/sender
+gcc 6_practice/6.2/sender.c -o 6_practice/6.2/sender
+./6_practice/6.2/sender
 ```
 
 Во втором терминале из корня репозитория запустить получателя.
 
 ```bash
-gcc 6_practice/receiver.c -o 6_practice/receiver
-./6_practice/receiver
+gcc 6_practice/6.2/receiver.c -o 6_practice/6.2/receiver
+./6_practice/6.2/receiver
 ```
 
 Вывод появляется у получателя. PID определяет процесс, TID — поток. У процессов отдельные адресные пространства, поэтому обычный глобальный массив между ними не разделяется.
