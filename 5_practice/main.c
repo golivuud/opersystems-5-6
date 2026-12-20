@@ -9,9 +9,8 @@
 static char shared[32];
 static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 
-static void *writer(void *arg)
+static void *writer(void *)
 {
-    (void)arg;
     unsigned long long record = 0;
 
     for (;;) {
@@ -23,16 +22,14 @@ static void *writer(void *arg)
     return NULL;
 }
 
-static void *reader(void *arg)
+static void *reader(void *)
 {
-    (void)arg;
     const long tid = (long)gettid();
 
     for (;;) {
         pthread_mutex_lock(&mutex);
         if (shared[0] != '\0') {
             printf("TID %ld: %s\n", tid, shared);
-            fflush(stdout);
         }
         pthread_mutex_unlock(&mutex);
         sleep(1);
